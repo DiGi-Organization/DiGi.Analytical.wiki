@@ -1,5 +1,3 @@
-# DiGi.Analytical Wiki
-
 A comprehensive suite of C# engineering analysis libraries. It includes specialized modules for building thermal performance modeling (DiGi.Analytical.Building), HVAC systems calculation (DiGi.Analytical.Building.HVAC), solar radiation analysis (DiGi.Analytical.Building.Solar), and urban microclimate/environmental simulations (DiGi.Analytical.Urban).
 
 * **Target Framework:** `netstandard2.0`

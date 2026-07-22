@@ -2,6 +2,9 @@ A comprehensive suite of C# engineering analysis libraries. It includes speciali
 
 * **Target Framework:** `netstandard2.0`
 
+## 📖 Guides
+* [Building Model Updaters](https://github.com/ZiolkowskiJakub/DiGi.Analytical/wiki/Building-Model-Updaters) — how analytical geometry is written back into a `BuildingModel`: the updater pipeline, the identity and space assignment rules, and the known limitations.
+
 ### 🔗 Dependencies
 *   [DiGi.Core](https://github.com/ZiolkowskiJakub/DiGi.Core/wiki)
 *   [DiGi.Geometry](https://github.com/ZiolkowskiJakub/DiGi.Geometry/wiki)

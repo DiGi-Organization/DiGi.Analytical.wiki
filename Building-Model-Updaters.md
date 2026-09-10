@@ -113,7 +113,7 @@ The two compose: solve first, then update. `BuildingModelFloorUpdater` and `Modi
 
 ## Known limitations
 
-* **Openings are not re-hosted.** Windows and doors hosted by a component that is split stay assigned to the fragment that inherits the identifier of the original component; they are not moved to the fragment that geometrically contains them. Re-hosting needs a public counterpart of the currently private `BuildingModel.Assign(IComponent, IOpening)`.
+* **Openings are not re-hosted.** Windows and doors hosted by a component that is split stay assigned to the fragment that inherits the identifier of the original component; they are not moved to the fragment that geometrically contains them. Re-hosting can be performed with the public `BuildingModel.Assign(IComponent, IOpening)`.
 * **`IUniqueReference` compared with `==` is a reference comparison.** The equality operators are declared on `SerializableReference` and do not apply to interface-typed operands, and accessors such as `Face.UniqueReference` return a fresh clone on every call. Always compare with `Equals` (null-guarded) or rely on a `Dictionary`/`HashSet`, which use `Equals`/`GetHashCode` correctly. This bug caused a non-terminating loop in `BuildingModelShellUpdater` and, at the time of writing, is still present in `ShellByPlaneSplitSolver`.
 * **A shell needs at least four faces.** `Polyhedron<T>` silently discards shorter face lists, so a degenerate part of a split simply disappears instead of producing an invalid space.
 * **Components with a non-polygonal geometry are skipped** when shells are built (`GetShells`), so they are neither split nor rebuilt.

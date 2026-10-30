@@ -166,6 +166,8 @@ Scaling departs from the methodology, which is per m². A scaled building's resu
 
 ## What is missing, and what aligning with the Polish standards requires
 
+The norms these gaps depend on, and how to obtain them, are listed on [Required Standards](Required-Standards).
+
 Each row is a gap in the current implementation, the code it changes, and what closes it. When a gap is closed, move its row to **Closed** with the date and the issue.
 
 | Gap | Now | Effect | To align | Code |

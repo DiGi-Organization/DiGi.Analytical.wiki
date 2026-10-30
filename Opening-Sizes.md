@@ -146,6 +146,8 @@ So **Ag = 0.7·Aw overstates the glazing of small windows and of PVC windows**. 
 
 ## What is missing
 
+The norms these gaps depend on, and how to obtain them, are listed on [Required Standards](Required-Standards).
+
 | Gap | Now | To close it |
 |---|---|---|
 | The BN-85/7153-02 and PN-B-91000 / PN-88/B-10085 texts | read through a manufacturer-guide reproduction | Obtain the texts (PKN, a technical library; the Lublin University of Technology digital library holds BN scans) and check symbols, sizes and the fitting gap. |

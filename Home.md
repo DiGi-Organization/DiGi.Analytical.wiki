@@ -5,6 +5,7 @@ A comprehensive suite of C# engineering analysis libraries. It includes speciali
 ## 📖 Guides
 * [Building Model Updaters](https://github.com/DiGi-Organization/DiGi.Analytical/wiki/Building-Model-Updaters) — how analytical geometry is written back into a `BuildingModel`: the updater pipeline, the identity and space assignment rules, and the known limitations.
 * [Usage Profiles](https://github.com/DiGi-Organization/DiGi.Analytical/wiki/Usage-Profiles) — standard-use heating set-points, internal gains, ventilation, infiltration and hot water by usage type: the sources of every value (Dz.U. 2015 poz. 376, WT § 134, ASHRAE 90.1), how each is filled, and what is still missing to align with the Polish standards.
+* [Opening Sizes](https://github.com/DiGi-Organization/DiGi.Analytical/wiki/Opening-Sizes) — default window and door sizes and glazing layouts per building type, construction period and large-panel system: the sources of every value (BN-85/7153-02, ITB, Warsaw tenement rules), the checks they pass, the frame fraction against TABULA, and what is still missing.
 
 ### 🔗 Dependencies
 *   [DiGi.Core](https://github.com/DiGi-Organization/DiGi.Core/wiki)

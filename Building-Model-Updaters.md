@@ -40,6 +40,8 @@ The construction of the source component is read (`GetWallConstruction`, `GetRoo
 ### Type
 The rebuilt component keeps the family of its source: `IWall` → `SurfaceWall`, `IFloor` → `FaceFloor`, `IRoof` → `SurfaceRoof`, `IAir` → `SurfaceAir`. A face whose reference resolves to nothing — a face created on a cutting plane, for example — becomes a new `SurfaceAir`.
 
+A source can therefore be rebuilt as **another type** under its own identifier — a `CurveWall` becomes a `SurfaceWall`. `BuildingModelShellsUpdater` then **removes the source** and moves its openings to the component that keeps its identity, so the model holds one wall, not the old and the new one side by side. Before DiGi-Organization/DiGi.GIS.Analytical#4 both stayed: a split box of `CurveWall`s ended with 12 walls instead of 8.
+
 ### Spaces
 The shell reference selects the space. When it resolves to a space of the model, that space is reused; when it does not, a new `Space` is created at the internal point of the shell. Component-to-space assignments are then **re-derived from the shells**, not accumulated: an assignment to a space that is part of the same update is replaced, an assignment to a space outside the update is preserved. That is what keeps a neighbouring, untouched space attached to a wall that was split from the other side.
 

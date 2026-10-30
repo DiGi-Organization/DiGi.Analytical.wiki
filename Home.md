@@ -6,6 +6,11 @@ A comprehensive suite of C# engineering analysis libraries. It includes speciali
 * [Building Model Updaters](https://github.com/DiGi-Organization/DiGi.Analytical/wiki/Building-Model-Updaters) — how analytical geometry is written back into a `BuildingModel`: the updater pipeline, the identity and space assignment rules, and the known limitations.
 * [Usage Profiles](https://github.com/DiGi-Organization/DiGi.Analytical/wiki/Usage-Profiles) — standard-use heating set-points, internal gains, ventilation, infiltration and hot water by usage type: the sources of every value (Dz.U. 2015 poz. 376, WT § 134, ASHRAE 90.1), how each is filled, and what is still missing to align with the Polish standards.
 * [Opening Sizes](https://github.com/DiGi-Organization/DiGi.Analytical/wiki/Opening-Sizes) — default window and door sizes and glazing layouts per building type, construction period and large-panel system: the sources of every value (BN-85/7153-02, ITB, Warsaw tenement rules), the checks they pass, the frame fraction against TABULA, and what is still missing.
+* [Construction Library](https://github.com/DiGi-Organization/DiGi.Analytical/wiki/Construction-Library): the Polish construction library.
+  - Typical-as-built sets from TABULA and regulation sets from the technical conditions.
+  - The typology data on each set: F_f, ΔU_tb, the floor boundary and cellar resistance, b_tr and F_w.
+  - Since 1.1.0, floor U-values exclude the cellar resistance.
+  - The TABULA data points checked.
 * [Required Standards](https://github.com/DiGi-Organization/DiGi.Analytical/wiki/Required-Standards): every norm the Polish heat-demand chain needs, sorted into three lists:
   - missing (not readable online): what each supplies, where the code uses it, what stands in for it now, and how to obtain it;
   - available primary sources;

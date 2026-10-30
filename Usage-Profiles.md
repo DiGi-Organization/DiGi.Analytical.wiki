@@ -201,10 +201,6 @@ _None yet._
 
 The condition's `Description` holds the same source text. Read them back with `TryGetValue(new EnumParameterDefinition(InternalConditionParameter.UsageSource), out string? value, new GetValueSettings(true, false))`.
 
-## Known limitation
-
-A JSON round trip of an `InternalCondition` loses `InternalGain`'s radiant proportions and view coefficients. They come back as NaN because `DiGi.Core`'s `Factor` struct cannot write its value during deserialization. The profiles, system properties and provenance survive. Facts mark this `TODO [FactorRoundTrip]`.
-
 ## Related
 
 * [Usage Profile Assignment](https://github.com/DiGi-Organization/DiGi.GIS.Analytical/wiki/Usage-Profile-Assignment) — how a BDOT10k building is mapped to a usage type, and the fallback.

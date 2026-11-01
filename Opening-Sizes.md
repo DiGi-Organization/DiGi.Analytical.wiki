@@ -161,5 +161,6 @@ The norms these gaps depend on, and how to obtain them, are listed on [Required 
 
 ## Related
 
+* [Opening Generation](https://github.com/DiGi-Organization/DiGi.GIS.Analytical/wiki/Opening-Generation): the generator that places these sizes on building models (DiGi.GIS.Analytical#2), with its rules, defaults and limits.
 * [Usage Profiles](Usage-Profiles) — the other per-building defaults of the heat-demand chain.
 * [DiGi.Analytical.Building.Regulation](DiGi.Analytical.Building.Regulation) — generated API reference.

@@ -56,6 +56,7 @@ The record also gives `code_cellarcond` (N or C). It does not match the floor bo
 
 ## Related
 
+* [Opening Generation](https://github.com/DiGi-Organization/DiGi.GIS.Analytical/wiki/Opening-Generation): clones the library's window and door constructions per outline and copies their declared U, g and τv.
 * [Required Standards](Required-Standards): the norms phase 2 needs, and the secondary sources standing in for them.
 * [Opening Sizes](Opening-Sizes): the window and door sizes the library's window and door constructions are cloned to.
 * [DiGi.Analytical.Building.Regulation](DiGi.Analytical.Building.Regulation): generated API reference.

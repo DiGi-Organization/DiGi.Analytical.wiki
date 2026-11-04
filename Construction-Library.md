@@ -11,7 +11,7 @@ The current version is **1.1.0**.
 | Flavour | Keyed by | Source |
 |---|---|---|
 | `TypicalAsBuilt` | year built × building type, the 7 TABULA periods | the 26 buildings of the Polish TABULA typology (webtool.building-typology.eu, read 2026-10-30). An apartment block before 1967 takes the multi-family constructions. |
-| `Regulation` | design date × building type (× climate zone until 2013) | U(max) of every stage of the technical conditions from 1998-04-29 |
+| `Regulation` | design date × building type (× climate zone: walls until 1975, windows 1983–2013) | k(max) of the norms PN-53/57 to PN-91/B-02020 from 1955-01-01 (version 1.2.0, #20), then U(max) of every stage of the technical conditions from 1998-04-29 ([Required Standards](Required-Standards#regulation-stages-before-1998-04-29-16-phase-d)) |
 
 The library holds **one construction per TABULA construction code**, and its name ends with the code, for example `Solid ground floor (PL.Floor.ReEx.05.01)`.
 

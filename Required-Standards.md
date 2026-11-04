@@ -49,15 +49,17 @@ Titles marked *(to confirm)* were not read on the norm itself.
 
 ### Regulation stages before 1998-04-29 (#16 phase D)
 
-The thermal limits in force before the first technical conditions with U(max) (Dz.U. 1997 nr 132 poz. 878) were set by norms, not acts. Today a design date before 1998-04-29 falls back to TypicalAsBuilt.
+The thermal limits in force before the first technical conditions with U(max) (Dz.U. 1997 nr 132 poz. 878) were set by norms, not acts. Since `ConstructionLibrary_PL` 1.2.0 (#20) they are five stages of `RegulatedHeatTransferCoefficientsManager`, from 1955-01-01; only a design date before then falls back to TypicalAsBuilt. Each stage's `RegulationAct.Description` names its sources, records every candidate in-force date and the reason for the one chosen: an explicit in-force date beats a period boundary, which beats the norm's designation year. kcal/(m²·h·°C) values are converted with 1.163 W/(m²K).
 
 | Standard | Supplies | Used by | Now |
 |---|---|---|---|
-| **PN-57/B-02405** *(title to confirm)* | k_max from the late 1950s | `RegulatedHeatTransferCoefficientsManager` (#16 D) | the k_max history tables of LIS and Miros, which differ on the in-force dates |
-| **PN-64/B-03404** *(title to confirm)* | k_max from 1966 or 1968 (the sources differ), dependent on the climate zone: wall k = 1.0–1.25 kcal/(m²·h·°C) by zone | #16 D | the same secondary tables |
-| **PN-74/B-03404** *(title to confirm)* | k_max without zones: wall 1.0 kcal/(m²·h·°C) | #16 D | the same |
-| **PN-82/B-02020**: *Ochrona cieplna budynków — Wymagania i obliczenia* | k_max from 1983: wall 0.75 W/(m²K) | #16 D | the same |
-| **PN-91/B-02020**: *Ochrona cieplna budynków — Wymagania i obliczenia* | k_max from 1992: wall 0.55 W/(m²K) | #16 D | the same |
+| **PN-53/B-02405; PN-57/B-02405** *(title to confirm)* | k_max from **1955-01-01** (candidates 1953, 1957, 1958-07-01, 1959): wall 1.45375 in zones I–III / 1.163 in IV–V, flat roof 0.87, attic ceiling 1.04, cellar ceiling 1.163 W/(m²K); no window or door limit | `RegulatedHeatTransferCoefficients_1957` (#20) | PN-53/57 as reproduced in Lis and Kaczmarzyk; the regional split from MCBE 2017 and PBS 2015 |
+| **PN-64/B-03404** *(title to confirm)* | k_max from **1966-01-01** (candidates 1964, 1968-01-01): wall k = 1.0–1.25 kcal/(m²·h·°C) by zone = 1.163 (IV–V) / 1.45375 (I–III), otherwise as PN-57 | `RegulatedHeatTransferCoefficients_1964` (#20) | PN-64 as reproduced in Lis, Miros and Kaczmarzyk; 1968 from Podawca and Rutkowska |
+| **PN-74/B-03404** *(title to confirm)* | k_max from **1976-01-01** (candidates 1974, 1976-07-01), zones dropped: wall 1.163, flat roof 0.70, attic ceiling 0.93, cellar ceiling 1.163 W/(m²K) | `RegulatedHeatTransferCoefficients_1974` (#20) | PN-74 as reproduced in Lis, Miros and Kaczmarzyk |
+| **PN-82/B-02020**: *Ochrona cieplna budynków — Wymagania i obliczenia* | k_max from **1983-01-01**: wall 0.75, flat roof 0.45, attic ceiling 0.40, cellar ceiling 1.16, windows 2.6 / 2.0 (zones I–III / IV–V), door 2.6 W/(m²K) | `RegulatedHeatTransferCoefficients_1982` (#20) | PN-82 as reproduced in Lis, Miros and Kaczmarzyk |
+| **PN-91/B-02020**: *Ochrona cieplna budynków — Wymagania i obliczenia* | k_max from **1992-01-01** until 1998-04-29: wall 0.55, flat roof 0.30, attic ceiling 0.30, cellar ceiling 0.60, windows 2.6 / 2.0, door 2.6 W/(m²K) | `RegulatedHeatTransferCoefficients_1991` (#20) | PN-91 as reproduced in Lis, Miros and Kaczmarzyk |
+
+A floor on ground has no requirement in any of them. The zone mapping is an approximation: the norms split the wall limit between western/coastal and central/eastern Poland, mapped onto zones I–III and IV–V, so zone III (central Poland) takes the looser value.
 
 ### Climate (#16 phase E, #10)
 
@@ -118,9 +120,14 @@ Primary sources already read and cited in code:
 
 | Source | Stands in for | Used by |
 |---|---|---|
-| A. Lis, a k_max history table ([baztech](https://yadda.icm.edu.pl/baztech/element/bwmeta1.element.baztech-7e0a2104-5809-4d2a-ba5d-749971da2e8c/c/LIS_A..pdf)) | PN-57/B-02405 to PN-91/B-02020 | #16 D |
-| Miros, *Wyzwania* 19/2014 ([baztech](https://yadda.icm.edu.pl/baztech/element/bwmeta1.element.baztech-4420ca0f-04f0-42f4-9751-cdb8199cb0bc/c/Miros_Wyzwania_19_2014.pdf)) | the same; its in-force dates differ from Lis | #16 D |
-| Firkowicz-Pogorzelska, ITB ([baztech](https://yadda.icm.edu.pl/baztech/element/bwmeta1.element.baztech-article-BTB2-0008-0033/c/Firkowicz-Pogorzelska.pdf)); the host refused automated reading, so not read yet | the history of the Polish thermal requirements | #16 D |
+| A. Lis, *Budownictwo o zoptymalizowanym potencjale energetycznym* 1(13) 2014, Tabela 1 ([baztech](https://yadda.icm.edu.pl/baztech/element/bwmeta1.element.baztech-7e0a2104-5809-4d2a-ba5d-749971da2e8c/c/LIS_A..pdf)) | PN-53/57 to PN-91/B-02020: values and periods | `RegulatedHeatTransferCoefficientsManager` (#20) |
+| A. Miros, *Wyzwania*, Prace ICiMB 19 (2014), Tabela 1 ([baztech](https://yadda.icm.edu.pl/baztech/element/bwmeta1.element.baztech-4420ca0f-04f0-42f4-9751-cdb8199cb0bc/c/Miros_Wyzwania_19_2014.pdf)) | the same, walls only, with explicit in-force dates (1966, 1976, 1983, 1992), which match Lis | #20 |
+| M. Kaczmarzyk, *Czasopismo Inżynierii Lądowej, Środowiska i Architektury* XXXIV/64 (2017), Tabela 1 ([PDF](http://doi.prz.edu.pl/pl/pdf/biis/794)) | the full five-norm table, including doors and the ground floor (`b/w`) | #20 |
+| T. Tatara et al., MCBE, *Ekspertyza* (2017), Tabl. 2 ([PDF](https://www.gov.pl/documents/33377/436740/EkspertyzaMCBE2017.pdf)) | the periods, and the regional wall split before 1976 | #20 |
+| K. Podawca, ZNUV 57(6) 2017, Tabela 1 ([PDF](https://cejsh.icm.edu.pl/cejsh/element/bwmeta1.element.desklight-e753fdb3-f9ab-4ecf-a84a-cdcac1a453f4/c/06_PDFsam_Vistula-Zeszyty-naukowe-57_2017-male.pdf)); G. Rutkowska et al., SGGW ([PDF](http://iks.pn.sggw.pl/z42/art14.pdf)) | candidate in-force dates, among them PN-64 from 1968 | #20 (recorded, not chosen) |
+| SPB, *Projektowanie cieplno-wilgotnościowe*, §2.3 ([PDF](https://www.hplush.com/fileadmin/PL/do_pobrania/publikacje/SPB/projektowanie-cieplnowilgotnosciowe-31.pdf)) | the kcal values of PN-64/PN-74 and PN-74 dropping the zones | #20 |
+| ROCKWOOL PL, *Współczynnik przenikania ciepła U – według norm* ([page](https://www.rockwool.com/pl/inspiracje-baza-wiedzy/baza-wiedzy/efektywnosc-energetyczna/obliczanie-wspolczynnika-przenikania-ciepla/)); energooszczednydom.net ([page](https://energooszczednydom.net/izolacyjnosc-cieplna-przegrod-budowlanych/)) | corroboration and conflicting readings (designation years; pre-1983 window limits), recorded in the stage descriptions | #20 (recorded, not adopted) |
+| K. Firkowicz-Pogorzelska, J. A. Pogorzelski, *Izolacyjność cieplna ścian z betonu komórkowego*, Prace ITB 2(118) 2001 ([baztech](https://yadda.icm.edu.pl/baztech/element/bwmeta1.element.baztech-article-BTB2-0008-0033/c/Firkowicz-Pogorzelska.pdf)) | **not** a requirements history (read for #20): λ of aerated concrete, anchor χ and wall U | the aerated-concrete assemblies of #16 B |
 | kb.pl (2023) and muratorplus, BN-85 window tables | BN-85/7153-02 | `Create.OpeningSizeLibrary_PL` |
 | Pressglass, Ψ of spacers ([pressglass.com](https://www.pressglass.com/pl/?p=63348)), citing ift WA-17/1 and EN ISO 10077 | the Ψg annex of PN-EN ISO 10077-1 | #16 C |
 | Seattle Energy Code 2018, Appendix B | ASHRAE 90.1-1989 Table B102 and schedules | `HVAC.Create.UsageProfile` |

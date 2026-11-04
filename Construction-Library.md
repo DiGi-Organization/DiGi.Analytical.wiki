@@ -4,7 +4,7 @@
 - Phase 1 (DiGi-Organization/DiGi.Analytical#15) gives declared U-values.
 - Phase 2 (DiGi-Organization/DiGi.Analytical#16) is split into sub-issues #17 to #20 and DiGi-Organization/DiGi.GIS.Analytical#7.
 
-The current version is **1.1.0**.
+The current version is **1.2.0**: 1.2.0 added the Regulation sets of the norm stages before 1998-04-29 (#20); 1.1.0 the typology data (#17).
 
 ## Sets
 

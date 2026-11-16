@@ -4,7 +4,14 @@
 - Phase 1 (DiGi-Organization/DiGi.Analytical#15) gives declared U-values.
 - Phase 2 (DiGi-Organization/DiGi.Analytical#16) is split into sub-issues #17 to #20 and DiGi-Organization/DiGi.GIS.Analytical#7.
 
-The current version is **1.3.0**: 1.3.0 added cited materials and layered assemblies, and filled InternalWall, PartyWall and IntermediateFloor (#18); 1.2.0 added the Regulation sets of the norm stages before 1998-04-29 (#20); 1.1.0 the typology data (#17).
+The current version is **1.7.0**:
+- 1.7.0 filled DoorToUnheatedSpace and GarageDoor (#19);
+- 1.6.0 checked Uw at the reference size against TABULA and gave the PVC windows from 2003 a modern frame (#19);
+- 1.5.0 declared Uf and Ψg per frame generation (#19);
+- 1.4.0 added glass, gas and the pane layers giving Ug (#19);
+- 1.3.0 added cited materials and layered assemblies, and filled InternalWall, PartyWall and IntermediateFloor (#18);
+- 1.2.0 added the Regulation sets of the norm stages before 1998-04-29 (#20);
+- 1.1.0 the typology data (#17).
 
 ## Sets
 
@@ -167,9 +174,87 @@ All values were read on 2026-11-04 from a secondary source, *Tabl. ZA.1: Zestawi
 | hollowbloks (PL.Wall.ReEx.07.02) | Horizontal | Cement-lime plaster 10 / Expanded polystyrene (EPS) 191 / Ceramic hollow block masonry (MAX) 250 / Cement-lime plaster 15 | 0.18 | 0.180 | 0.000 | +0.2 |
 | Flat roof ventilated (PL.Roof.ReEx.07.01) | Upward | Mineral wool felt, mat or board 139 / Reinforced concrete 150 / Cement-lime plaster 15 | 0.3 | 0.300 | 0.000 | -0.1 |
 
+## Glazing (#19, versions 1.4.0 to 1.6.0)
+
+Every TypicalAsBuilt window construction has **pane layers** (`OpeningConstructionPart.Pane`, index 0 outermost, keyed `<construction key>.Pane.<i>`) and declares the **Uf and Ψg** of its frame generation. The declared Uw and g stay, so:
+- the library construction, which has no outline, keeps its TABULA Uw, also through `Query.ThermalTransmittance(ConstructionRelationCluster, IOpeningConstruction, …)`;
+- a copy with an outline whose holes are the panes gets Uw = (Ag·Ug + Af·Uf + lg·Ψg) / (Ag + Af) per PN-EN ISO 10077-1, with Ug from the pane layers per PN-EN 673 (`Query.GlazingThermalTransmittance`).
+
+[Opening Generation](https://github.com/DiGi-Organization/DiGi.GIS.Analytical/wiki/Opening-Generation) copies only Uw, g and τv for now, so the openings it generates keep the declared Uw.
+
+All values were read on 2026-11-16. Every one is either tagged with its secondary source or `DEFAULT`, and none is checked against the original norm ([Required Standards](Required-Standards#glazing-16-phase-c-implemented-in-19)).
+
+### Glass and gas
+
+| Material | Values | Source |
+|---|---|---|
+| Clear float glass (`PL.Material.FloatGlass`) | λ 1.0 W/(mK), ε 0.837 / 0.837, τv 0.90, τe 0.83 | ε: PN-EN 673 / PN-EN 12898 as reproduced in the ift report 11-003309-PR01. λ, τv, τe: `DEFAULT` |
+| Float glass with a low-e coating on its front face (`PL.Material.FloatGlass_LowE`) | ε 0.03 (front) / 0.837 (back), otherwise as clear glass | the coating of the ift report's units; the pane is the inner pane, coating on face 3 |
+| Air (`PL.Material.Air`) | λ = 2.873e-3 + 7.760e-5·T, μ = 3.723e-6 + 4.940e-8·T, cp = 1002.737 + 1.2324e-2·T, M = 28.97 | ISO 15099 as reproduced in the Modelica Buildings library 2.0.0. The stored values are those at 283 K; ρ is the ideal-gas density at 101325 Pa |
+| Argon (`PL.Material.Argon`) | λ = 2.285e-3 + 5.149e-5·T, μ = 3.379e-6 + 6.451e-8·T, cp = 521.9285, M = 39.948 | the same; at 283 K within 0.5 % of the PN-EN 673 table (λ 0.01684, μ 2.164e-5) |
+| Argon 90 %, air 10 % (`PL.Material.Argon90`) | the volume-fraction weighted sum of argon and air | the fill of the ift report's argon units, PN-EN 673 mixing rule |
+
+### Glazing types
+
+One glazing type per TABULA window name. Ug is calculated per PN-EN 673: vertical glazing, Tm = 283 K, ΔT = 15 K.
+
+| TABULA window | Pane layers (mm) | Ug [W/(m²K)] | Reference |
+|---|---|---|---|
+| single glazed, wood frame | 4 | 5.798 | Pressglass *Szklane fiszki*: 5.6–5.8 |
+| French window (coupled) | 4 / air 40 / 4 | 2.801 | gap and panes `DEFAULT` |
+| wood frame, double glazed air filled (7,5 mm gap) | 4 / air 7.5 / 4 | 3.134 | gap from the TABULA name, panes `DEFAULT` |
+| plastic frame, glass unit (one cell) | 4 / air 12 / 4 low-e | 1.597 | ift type 5: 1.62 |
+| plastic frame, glass unit (one cell gas filled) | 4 / argon 90 % 16 / 4 low-e | 1.113 | Pressglass: 1.0–1.1; 16 mm gap `DEFAULT` |
+
+- **The one-cell air unit is low-e.** An uncoated unit (Ug 2.8–3.2) cannot give the TABULA Uw of 1.4–1.6.
+- **Check against a published result:** the library's materials, rebuilt as the ift report's type 16 (4/12/4, 90 % argon, ε 0.03 on face 3), give Ug 1.263 against the published 1.28.
+
+### Frames
+
+| Frame generation | TABULA windows | Uf [W/(m²K)] | Ψg [W/(mK)] | Source |
+|---|---|---|---|---|
+| `TimberSingle` | single glazed, wood frame | 2.0 | 0 | Uf: PN-EN ISO 10077-1 Figure D.2, softwood, at d_f = 50 mm (`DEFAULT` thickness). Ψg: no sealed unit, no spacer (`DEFAULT`) |
+| `TimberCoupled` | French window | 1.8 | 0 | Uf: Figure D.2 at d_f = (60 + 40 + 40) / 2 = 70 mm per Figure D.3 d) (`DEFAULT` thicknesses). Ψg: as above |
+| `TimberDouble` | wood frame, double glazed (7,5 mm gap) | 1.9 | 0.04 | Uf: Figure D.2 at d_f = 60 mm. Ψg: Table E.1, timber frame, uncoated glazing |
+| `PVC` | plastic frame, 1993–2002 | 2.0 | 0.06 | Uf: clause D.2, three-chamber reinforced PVC. Ψg: Table E.1, plastic frame, low-e glazing; ift WA-17/1 gives 0.077 (Pilkington TGI leaflet) |
+| `PVC_WarmEdge` | plastic frame, from 2003 | 1.4 | 0.04 | ITB, Budujemy Dom 6/2007: Uf 1.4–2.1 for current PVC systems (lower bound used), warm-edge Ψ 0.040–0.045; TGI spacer in PVC 0.04 per WA-17/1. Not norm values |
+
+- **Timber single glazing is not modelled as a box window.** TABULA's Uw of 5.0 describes a one-pane window, not a box window with two panes.
+- **The 2003 split for PVC** was decided on 2026-11-16. With the annex defaults, the PVC windows from 2003 were 29–41 % above the TABULA Uw.
+
+### Uw at the reference size
+
+The `ConstructionLibrary_PL_Glazing` fact checks each TypicalAsBuilt set. It takes the PN-EN ISO 10077-1 reference window, 1.23 × 1.48 m with one light, and gives it the frame width of the set's living-room window layout ([Opening Sizes](Opening-Sizes)).
+- **Tolerance:** |Uw − Uw_TABULA| ≤ max(0.1 W/(m²K), 20 %), the constants `Create.ConstructionLibrary_PL_WindowTolerance_Absolute` and `_Relative`.
+- **The tolerance is set from the deviations below,** and the fact fails if it exceeds the largest deviation by more than 2 percentage points.
+
+| TABULA windows | Frame width [m] | F_f | Uw | Uw TABULA | Δ % |
+|---|---|---|---|---|---|
+| single glazed, wood frame (01.01, 02.01) | 0.10 | 0.28 | 4.751 | 5.0 | −5.0 |
+| French window (02.02, 03.01, 04.01) | 0.10 | 0.28 | 2.525 | 2.6 | −2.9 |
+| wood frame, double glazed (03.02, 04.02) | 0.10 | 0.28 | 2.895 | 2.6 | +11.3 |
+| plastic frame, one cell (05.02) | 0.12 | 0.33 | 1.875 | 1.6 | +17.2 |
+| plastic frame, one cell (06.02) | 0.12 | 0.33 | 1.631 | 1.5 | +8.7 |
+| plastic frame, one cell gas filled (06.04) | 0.12 | 0.33 | 1.305 | 1.2 | +8.7 |
+| plastic frame, one cell (07.02) | 0.12 | 0.33 | 1.631 | 1.4 | +16.5 |
+| plastic frame, one cell gas filled (07.04) | 0.12 | 0.33 | 1.305 | 1.1 | +18.6 |
+
+The largest deviation is in 2009+. There TABULA lowers Uw (1.5 → 1.4, 1.2 → 1.1) while the window code names the same glazing. The fact's report, `reports/ConstructionGlazing.md`, also lists the Uw of each layout at its own size, where F_f is 0.29–0.37.
+
+## Doors TABULA lacks (#19, version 1.7.0)
+
+| Role | TypicalAsBuilt | Regulation |
+|---|---|---|
+| `DoorToUnheatedSpace` | the TABULA door construction (`DEFAULT`: a door to an unheated staircase, cellar or attic taken as the external door) | the door U(max), where the stage sets one |
+| `GarageDoor` | until 2002: *Garage door, uninsulated steel*, U 6.53 W/(m²K); from 2003: *Garage door, insulated steel sectional*, U 1.76 W/(m²K) | none: no stage limits a garage door, and the set's source says so |
+
+- **Where the garage-door U comes from:** no Polish source gives one, so the default U-factors of the Washington State Energy Code stand in. WAC 51-11C-610714, Table A107.1(4), gives 1.15 Btu/(h·ft²·°F) for "uninsulated, all products". For a sectional door with 1-3/8 in EPS, thermally broken, it gives 0.31, the row nearest to the 40 mm foam panels of doors sold in Poland.
+- **Conversion:** 1 Btu/(h·ft²·°F) = 5.678263 W/(m²K).
+- **The 2003 split** is the TABULA period boundary (`DEFAULT`).
+
 ## Related
 
-* [Opening Generation](https://github.com/DiGi-Organization/DiGi.GIS.Analytical/wiki/Opening-Generation): clones the library's window and door constructions per outline and copies their declared U, g and τv.
+* [Opening Generation](https://github.com/DiGi-Organization/DiGi.GIS.Analytical/wiki/Opening-Generation): clones the library's window and door constructions per outline and copies their declared U, g and τv (not yet Uf and Ψg).
 * [Required Standards](Required-Standards): the norms phase 2 needs, and the secondary sources standing in for them.
 * [Opening Sizes](Opening-Sizes): the window and door sizes the library's window and door constructions are cloned to.
 * [DiGi.Analytical.Building.Regulation](DiGi.Analytical.Building.Regulation): generated API reference.

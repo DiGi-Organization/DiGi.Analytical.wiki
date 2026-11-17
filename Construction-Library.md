@@ -4,7 +4,8 @@
 - Phase 1 (DiGi-Organization/DiGi.Analytical#15) gives declared U-values.
 - Phase 2 (DiGi-Organization/DiGi.Analytical#16) is split into sub-issues #17 to #20 and DiGi-Organization/DiGi.GIS.Analytical#7.
 
-The current version is **1.7.0**:
+The current version is **1.7.1**:
+- 1.7.1 names in every Regulation set's source the roles it takes from the TypicalAsBuilt set (InternalWall, PartyWall, IntermediateFloor), so every set lists each role it leaves empty (#16); no U-value changed;
 - 1.7.0 filled DoorToUnheatedSpace and GarageDoor (#19);
 - 1.6.0 checked Uw at the reference size against TABULA and gave the PVC windows from 2003 a modern frame (#19);
 - 1.5.0 declared Uf and Ψg per frame generation (#19);

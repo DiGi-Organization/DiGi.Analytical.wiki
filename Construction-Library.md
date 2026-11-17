@@ -20,6 +20,8 @@ The current version is **1.7.0**:
 | `TypicalAsBuilt` | year built × building type, the 7 TABULA periods | the 26 buildings of the Polish TABULA typology (webtool.building-typology.eu, read 2026-10-30). An apartment block before 1967 takes the multi-family constructions. |
 | `Regulation` | design date × building type (× climate zone: walls until 1975, windows 1983–2013) | k(max) of the norms PN-53/57 to PN-91/B-02020 from 1955-01-01 (version 1.2.0, #20), then U(max) of every stage of the technical conditions from 1998-04-29 ([Required Standards](Required-Standards#regulation-stages-before-1998-04-29-16-phase-d)) |
 
+**The climate zone of a building** comes from `Query.ClimateZone(building2D)` in DiGi.GIS.Analytical: the PN-82/B-02403 zone map, digitised with an accuracy of 10 km ([Climate Zones](https://github.com/DiGi-Organization/DiGi.GIS.Analytical/wiki/Climate-Zones), DiGi-Organization/DiGi.GIS.Analytical#7). `GetConstructionSet(date, buildingType, climateZone, flavour)` with `ClimateZone.Undefined` takes the zone I–III set.
+
 The library holds **one construction per TABULA construction code**, and its name ends with the code, for example `Solid ground floor (PL.Floor.ReEx.05.01)`.
 
 ## Typology data (#17, version 1.1.0)

@@ -11,6 +11,7 @@ A comprehensive suite of C# engineering analysis libraries. It includes speciali
   - The typology data on each set: F_f, ΔU_tb, the floor boundary and cellar resistance, b_tr and F_w.
   - Since 1.1.0, floor U-values exclude the cellar resistance.
   - The TABULA data points checked.
+* [Heat Demand](https://github.com/DiGi-Organization/DiGi.Analytical/wiki/Heat-Demand) — the monthly heat demand of `DiGi.Analytical.Building.Energy` (PN-EN ISO 52016-1 monthly method, as reproduced in ISO/FDIS 13790:2007): every term with its source, the defaults, the decisions of #10 and the gaps.
 * [Required Standards](https://github.com/DiGi-Organization/DiGi.Analytical/wiki/Required-Standards): every norm the Polish heat-demand chain needs, sorted into three lists:
   - missing (not readable online): what each supplies, where the code uses it, what stands in for it now, and how to obtain it;
   - available primary sources;

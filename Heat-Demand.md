@@ -42,7 +42,7 @@ One zone per building, continuously heated at the thermostat lower limit of the 
 | H_g | Slab on ground (Soil). B′ = A / (0.5·P), with P the footprint perimeter less the base of the party walls at the lowest level. d_t = w + λ_g·(R_si + R_f + R_se), with R_f from the floor's **layers** (1/U − R_si, `groundContact: true`), never the declared U. U = 2λ_g / (πB′ + d_t)·ln(πB′/d_t + 1) when d_t < B′, else λ_g / (0.457B′ + d_t). Steady state, applied with the monthly θ_e. | 13370; BR 443 |
 | H_U | Floor over a cellar: b·A / (1/U_f + R_add), U_f from the floor's layers, so the cellar is counted once. | TABULA `AdditionalFloorResistance`, `FloorTemperatureReductionFactor` |
 | H_ve | ρ_a·c_a·(q_ve + n_inf·V / 3600), ρ_a·c_a = 1200 J/(m³K). q_ve = `OutsideAirPerArea`·A_ref; n_inf from the usage profile's infiltration. | Dz.U. 2015 poz. 376, Eq. (57); [Usage Profiles](Usage-Profiles) |
-| V | The volume of the external shell by the divergence theorem. Where the shell is open (one GIS model in six), the footprint area times the height, recorded in `Sources`. | #21 |
+| V | The volume of the external shell by the divergence theorem, summed about the **centre of the shell's bounding box**: a reference point outside the shell turns the residual of a slightly open one into a lever-arm error, which is what made sample 53477_2 read 215 017 m³ off a floor plane sitting at the map origin ([DiGi.Analytical#22](https://github.com/DiGi-Organization/DiGi.Analytical/issues/22)). A shell is rejected when \|Σ A·n\| exceeds 1 % of its area, and now also when that residual could move the result by more than 1 % of it (\|Σ A·n\| times half the bounding-box diagonal, over 3). Where the shell is open (one GIS model in six), the footprint area times the height, recorded in `Sources`. | #21, #22 |
 | A_ref | The gross floor area of every space (its floors at its lowest level), matching `building_data.TotalArea`. | decision on #10 |
 | Q_tr, Q_ve | (H_D + H_tb + H_g + H_U)·Δθ·t_m and H_ve·Δθ·t_m, with Δθ = θ_int − θ_e,m. | 13790 |
 | Q_int | q_int·A_ref·t_m, q_int the floor-area weighted mean of the total internal gain profiles. | [Usage Profiles](Usage-Profiles) |
@@ -105,7 +105,7 @@ The same prepared building models were calculated by this monthly method and by 
 - **Shading:** a shaded building gets the neighbours within the solar radius (100 m) as shading surfaces; an unshaded one gets none, as in the calculation.
 - **Thermal bridges:** H_tb is carried by one hidden surface whose outside face follows the hourly outdoor dry-bulb temperature. Both sides use the same H_tb, so DiGi's figures are unchanged.
 
-**Samples:** twelve buildings, three from each of the four study counties, captured once through `api.digiproject.uk`.
+**Samples:** twelve buildings, three from each of the four study counties, captured once through `api.digiproject.uk`; after the volume fix of [DiGi.Analytical#22](https://github.com/DiGi-Organization/DiGi.Analytical/issues/22) the nested result of eleven of them was regenerated from the fixed engine in place, the provenance around it untouched.
 - **Construction periods are assigned:** each sample gets a year from a different TABULA period (1935–2012). The data's year built is 2008 for most of the stock (see Findings).
 - **Weather is IMGW only:** IWEC station 55 may not be redistributed, so it is replaced by IMGW Warszawa-Okęcie (56), from the same WMO station. A stored solar result is rebuilt for that weather from its stored shading factors. Płońsk uses Płock (36).
 - **Occupancy:** the API serves occupancy only as a county summary, so the usage profile falls back to the building's function.
@@ -120,15 +120,15 @@ The same prepared building models were calculated by this monthly method and by 
 | 49654_2 | SingleFamily | 1990 | unshaded | 84.7 | 282.4 / 289.3 | 471.7 | 362.2 | −23.2 % |
 | 49654_3 | Terraced | 1998 | unshaded | 110.5 | 82.9 / 83.3 | 171.7 | 151.0 | −12.0 % |
 | 53477_1 | SingleFamily | 1990 | shaded, 12 neighbours | 81.9 | 236.5 / 242.3 | 415.7 | 317.3 | −23.7 % |
-| 53477_2 | Terraced | 1998 | shaded, 35 neighbours | 112.3 | 85.0 / 85.3 | 13 219 | 13 512 | input anomaly |
+| 53477_2 | Terraced | 1998 | shaded, 35 neighbours | 112.3 | 85.0 / 85.3 | 139.4 | 121.4 | −12.9 % |
 | 53477_3 | Undefined | 2005 | shaded, 12 neighbours | 1 469.8 | 770.0 / 760.4 | 96.1 | 87.0 | −9.5 % |
 | 55417_1 | SingleFamily | 1935 | shaded, 46 neighbours | 245.9 | 805.1 / 823.1 | 457.5 | 346.0 | −24.4 % |
 | 55417_2 | Terraced | 1960 | shaded, 33 neighbours | 87.7 | 494.6 / 508.7 | 763.3 | 578.9 | −24.2 % |
 | 55417_3 | Undefined | 1975 | shaded, 3 neighbours | 641.3 | 1 289.1 / 1 312.7 | 229.4 | 183.0 | −20.2 % |
 
 **Findings:**
-- **EnergyPlus needs less heat than the monthly method:** median −23.2 % over the eleven valid samples, range −25.4 % to −9.5 %.
-  - The gap depends on the construction period: −9.5 % to −12.0 % for 1998–2012, and −18.7 % to −25.4 % for 1935–1990.
+- **EnergyPlus needs less heat than the monthly method:** median −21.7 % over all twelve samples, range −25.4 % to −9.5 %.
+  - The gap depends on the construction period: −9.5 % to −12.9 % for 1998–2012, and −18.7 % to −25.4 % for 1935–1990.
   - The monthly results are larger in every heating month, and relatively most so in the shoulder months.
   - Candidates to examine:
     - the gain utilisation parameters (a_H,0 = 1, τ_H,0 = 15 h);
@@ -137,7 +137,7 @@ The same prepared building models were calculated by this monthly method and by 
 - **The envelope agrees:** H_D agrees within 5 % on every sample (asserted), so the export reproduces the envelope.
   - Opaque U differs by at most 0.05 W/(m²·K), because EnergyPlus uses its own surface film coefficients rather than the PN-EN ISO 6946 R_si and R_se.
   - Door U differs by up to 0.6 W/(m²·K), for the same reason; glazing U matches the declared Uw.
-- **53477_2 is an engine defect, not a disagreement.** Its prepared model has a heated volume of 215 017 m³ (V / A_ref 1 914 m), although its bounding box is 13 × 15 × 3 m. H_ve therefore becomes 14 376 W/K. Both sides compute the same input, so the sample is left out of the figures above, but `Query.HeatedVolume` is wrong for this terraced building.
+- **53477_2 was an engine defect, fixed (DiGi-Organization/DiGi.Analytical#22).** Its captured model gave the shell a heated volume of 215 017 m³ (V / A_ref 1 914 m) although its bounding box holds 591.7 m³: the divergence sum took its reference point from the plane origin of the floor, which a footprint extruded by `Create.Plane(z)` keeps at the map origin about 800 km away, and the shell's 0.9 % residual was levered out over that distance into H_ve = 14 376 W/K. Summed about the centre of the shell's bounding box instead, the residual is bounded (|Σ A·n| · half the diagonal / 3 ≤ 1 % of V), and this shell falls outside that bound: the sample now takes the recorded footprint-times-height fallback of 337 m³ (V / A_ref 3.0 m). Its result, and the ten others the reference point moved, were regenerated from the fixed engine, so the sample now deviates like a normal one (−12.9 %) and is part of the figures above.
 - **Year built:** 124 of the 170 candidate buildings have year built 2008 and none is earlier. This looks like the first orthophoto year, which would put most of the stock into the newest TABULA period. It matters for the production run (DiGi-Organization/DiGi.GIS.PostgreSQL#144).
 
 ## Gaps

@@ -18,7 +18,27 @@ The result holds:
 - the design heat load;
 - the provenance: a source per value, the components excluded for an unknown U, the openings that used the frame-fraction fallback, and the surfaces without irradiation.
 
-`Constants.Default.HeatDemandMethodVersion` (1) keys stored results.
+A result is identified by its **method** and **method version**: `HeatDemandResult.HeatDemandMethod` and `HeatDemandResult.MethodVersion`. See [Methods](#methods).
+
+## Methods
+
+Every `HeatDemandResult` names the method that calculated it (`DiGi.Analytical.Building.Energy.Enums.HeatDemandMethod`, [DiGi.Analytical#23](https://github.com/DiGi-Organization/DiGi.Analytical/issues/23)). It also carries the revision of that method (`MethodVersion`). Results of different methods are stored side by side and compared, never mixed. This is the Heat Demand Method Identity feature, tracked in [DiGi.GIS.Analytical#19](https://github.com/DiGi-Organization/DiGi.GIS.Analytical/issues/19).
+
+| Member | Integer | Engine | Equations | Current version |
+|---|---|---|---|---|
+| `Undefined` | 0 | Not known. Never stored. | - | - |
+| `Monthly` | 1 | `DiGi.Analytical.Building.Energy.Create.HeatDemandResult`: one continuously heated zone, a monthly quasi-steady balance | PN-EN ISO 52016-1 monthly method as reproduced in ISO/FDIS 13790:2007 (`Constants.Source.Method`). See [Source of the method](#source-of-the-method). | `Constants.Default.HeatDemandMethodVersion` = 1 |
+
+- **The method is not the version.** `MethodVersion` counts revisions *within* one method. Bump `Constants.Default.HeatDemandMethodVersion` when the monthly method, a default or an input rule changes. A new engine (the hourly method of PN-EN ISO 52016-1, EnergyPlus, a calibrated method) is a new member with its own version constant, starting at 1.
+- **Integers never change.** Results are stored and sent with the integer, because member names may be renamed.
+- **A result serialized before the method was recorded** has no `HeatDemandMethod` member. It reads as `Monthly`, the only method there was.
+- **`HeatDemandResult.Method`** is the source of the method as text (`Constants.Source.Method`). The identity is `HeatDemandMethod`.
+
+| Method version | Monthly: what changed |
+|---|---|
+| 1 | First version ([#21](https://github.com/DiGi-Organization/DiGi.Analytical/issues/21), decisions of [#10](https://github.com/DiGi-Organization/DiGi.Analytical/issues/10)). |
+
+A result is calculated on a model whose inputs were assembled in some way. For GIS buildings that is the input variant (`DiGi.GIS.Analytical.Energy.Enums.HeatDemandInputVariant`, owned by DiGi.GIS.Analytical). Comparing two methods on the same inputs means fixing the input variant.
 
 ## Source of the method
 

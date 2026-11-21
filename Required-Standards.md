@@ -1,5 +1,7 @@
 # Required Standards
 
+> **End-to-end map:** [Heat Demand Calculation](https://github.com/DiGi-Organization/DiGi.GIS.Analytical/wiki/Heat-Demand-Calculation) traces every heat-demand value through each step to its code, data source, assumptions and provenance, and defines the identity of a result (method, method version, input variant).
+
 This page lists every norm and standard the Polish heat-demand chain needs, and whether we have its text. The chain covers:
 - opening sizes (DiGi-Organization/DiGi.GIS.Analytical#6);
 - usage profiles (DiGi-Organization/DiGi.Analytical#9);

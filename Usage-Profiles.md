@@ -1,5 +1,7 @@
 # Usage Profiles
 
+> **End-to-end map:** [Heat Demand Calculation](https://github.com/DiGi-Organization/DiGi.GIS.Analytical/wiki/Heat-Demand-Calculation) traces every heat-demand value through each step to its code, data source, assumptions and provenance, and defines the identity of a result (method, method version, input variant).
+
 How `DiGi.Analytical.Building.HVAC` fills the heating set-point, internal gains, ventilation, infiltration and hot water of a building from its usage type, and where each value comes from (DiGi-Organization/DiGi.Analytical#9).
 
 ## What a usage profile is

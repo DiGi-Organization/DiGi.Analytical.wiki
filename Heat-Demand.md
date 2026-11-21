@@ -1,5 +1,7 @@
 # Heat Demand
 
+> **End-to-end map:** [Heat Demand Calculation](https://github.com/DiGi-Organization/DiGi.GIS.Analytical/wiki/Heat-Demand-Calculation) traces every heat-demand value through each step to its code, data source, assumptions and provenance, and defines the identity of a result (method, method version, input variant).
+
 `DiGi.Analytical.Building.Energy` calculates the monthly and annual energy need for space heating and the design heat load of a `BuildingModel` (DiGi-Organization/DiGi.Analytical#21). It is the engine of the Monthly Heat Demand feature: [DiGi.Analytical#10](https://github.com/DiGi-Organization/DiGi.Analytical/issues/10) tracks it across repositories.
 
 The engine needs a model that is already assembled: constructions, openings and internal conditions all assigned. DiGi.GIS.Analytical assembles one from GIS data (DiGi-Organization/DiGi.GIS.Analytical#14).
